@@ -28,7 +28,6 @@ export function CustomCursor() {
   useEffect(() => {
     if (!enabled) return;
 
-    document.documentElement.classList.add("custom-cursor-active");
     const dot = dotRef.current;
     const ring = ringRef.current;
     const ripple = rippleRef.current;
@@ -93,7 +92,6 @@ export function CustomCursor() {
     window.addEventListener("mousemove", onMove, { passive: true });
     window.addEventListener("mousedown", onDown, { passive: true });
     return () => {
-      document.documentElement.classList.remove("custom-cursor-active");
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
     };
