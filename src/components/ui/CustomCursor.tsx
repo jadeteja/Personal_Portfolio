@@ -22,12 +22,12 @@ export function CustomCursor() {
     const isTouch =
       window.matchMedia("(pointer: coarse)").matches ||
       "ontouchstart" in window;
-    if (isTouch) {
-      setEnabled(false);
-      return;
-    }
+    setEnabled(!isTouch);
+  }, [reducedMotion]);
 
-    setEnabled(true);
+  useEffect(() => {
+    if (!enabled) return;
+
     document.documentElement.classList.add("custom-cursor-active");
     const dot = dotRef.current;
     const ring = ringRef.current;
@@ -97,7 +97,7 @@ export function CustomCursor() {
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mousedown", onDown);
     };
-  }, [reducedMotion]);
+  }, [enabled]);
 
   if (!enabled) return null;
 
