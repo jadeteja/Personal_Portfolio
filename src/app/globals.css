@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #030305;
+  --bg-deep: #000000;
+  --bg-surface: #101018;
+  --text-primary: #E8EDF5;
+  --text-secondary: #9199AC;
+  --accent-cyan: #82D9FF;
+  --accent-violet: #8175FA;
+  --stellar-white: #FFFFFF;
+  --border-subtle: rgba(232, 237, 245, 0.1);
+  --border-glow: rgba(130, 217, 255, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--bg-primary);
+  --color-foreground: var(--text-primary);
+  --color-surface: var(--bg-surface);
+  --color-cyan-accent: var(--accent-cyan);
+  --color-violet-accent: var(--accent-violet);
+  --font-display: var(--font-space-grotesk);
+  --font-sans: var(--font-manrope);
+  --font-hud: var(--font-orbitron);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Subtle film grain */
+.film-grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.45) 0.5px, transparent 0.5px);
+  background-size: 3px 3px;
+}
+
+/* Glass HUD panel */
+.hud-panel {
+  background: rgba(16, 16, 24, 0.62);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border-subtle);
+}
+
+.hud-panel-glow {
+  background: rgba(16, 16, 24, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glow);
+  box-shadow: 0 0 32px rgba(130, 217, 255, 0.08);
+}
+
+/* Accessible focus */
+:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(130, 217, 255, 0.25);
+  color: var(--stellar-white);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
