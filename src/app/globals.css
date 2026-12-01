@@ -74,6 +74,13 @@ body {
   outline-offset: 3px;
 }
 
+.custom-cursor-active,
+.custom-cursor-active a,
+.custom-cursor-active button,
+.custom-cursor-active [role="button"] {
+  cursor: none !important;
+}
+
 /* Selection */
 ::selection {
   background: rgba(130, 217, 255, 0.25);
