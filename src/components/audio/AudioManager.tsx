@@ -2,42 +2,39 @@
 
 import { useEffect, useRef } from "react";
 import { useAudioStore } from "@/stores/audioStore";
-import { PROFILE } from "@/data/profile";
 
 export function AudioManager() {
   const { soundEnabled, volume, setNarrationPlaying } = useAudioStore();
   const ctxRef = useRef<AudioContext | null>(null);
   const gainRef = useRef<GainNode | null>(null);
   const oscRef = useRef<OscillatorNode | null>(null);
-  const spokenRef = useRef(false);
+  const narrationRef = useRef<HTMLAudioElement | null>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     if (!soundEnabled) {
       if (gainRef.current && ctxRef.current) {
         gainRef.current.gain.setTargetAtTime(0, ctxRef.current.currentTime, 0.25);
       }
-      if (typeof window !== "undefined" && "speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
+      if (narrationRef.current) {
+        narrationRef.current.pause();
         setNarrationPlaying(false);
       }
       return;
     }
 
-    if (
-      !spokenRef.current &&
-      typeof window !== "undefined" &&
-      "speechSynthesis" in window
-    ) {
-      spokenRef.current = true;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(PROFILE.narrationScript);
-      utterance.rate = 0.96;
-      utterance.pitch = 1.0;
-      utterance.volume = Math.min(1, volume);
-      utterance.onstart = () => setNarrationPlaying(true);
-      utterance.onend = () => setNarrationPlaying(false);
-      utterance.onerror = () => setNarrationPlaying(false);
-      window.speechSynthesis.speak(utterance);
+    if (!narrationRef.current) {
+      const audio = new Audio("/audio/introduction.mp3");
+      audio.onplay = () => setNarrationPlaying(true);
+      audio.onended = () => setNarrationPlaying(false);
+      audio.onpause = () => setNarrationPlaying(false);
+      narrationRef.current = audio;
+    }
+
+    narrationRef.current.volume = Math.min(1, volume);
+    if (!startedRef.current) {
+      startedRef.current = true;
+      narrationRef.current.play().catch(() => {});
     }
 
     if (!ctxRef.current) {
@@ -107,6 +104,7 @@ export function AudioManager() {
 
   useEffect(() => {
     return () => {
+      narrationRef.current?.pause();
       oscRef.current?.stop();
       ctxRef.current?.close().catch(() => {});
     };
